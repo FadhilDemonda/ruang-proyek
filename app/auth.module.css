@@ -1,5 +1,4 @@
 .page {
-  --bg: #fbfbe7;
   --surface: #ffffff;
   --soft: #f1f1de;
   --text: #1b1d11;
@@ -13,7 +12,6 @@
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
   color: var(--text);
   color-scheme: light;
   font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
@@ -22,7 +20,6 @@
 
 .page[data-auth-theme="dark"],
 :global([data-theme="dark"]) .page {
-  --bg: #181d15;
   --surface: #252c20;
   --soft: #30392a;
   --text: #f3f5e9;

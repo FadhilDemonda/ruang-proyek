@@ -14,7 +14,6 @@
   --rp-surface-subtle: #f3eedb;
   --rp-focus: #52613b;
   --rp-header-bg: rgba(250, 248, 240, 0.88);
-  --rp-still-bg: radial-gradient(ellipse at 25% 15%, #f6f0d7, #e3dec5 82%);
   --rp-shadow-soft: 0 12px 30px -10px rgba(34, 42, 26, 0.14);
   --rp-serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
   --rp-sans: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
@@ -22,7 +21,6 @@
   margin: 0;
   inline-size: 100%;
   min-block-size: 100dvb;
-  background: var(--rp-paper);
   color: var(--rp-ink);
   font-family: var(--rp-sans);
 }
@@ -43,7 +41,6 @@
   --rp-surface-subtle: #283021;
   --rp-focus: #c5d89d;
   --rp-header-bg: rgba(23, 27, 19, 0.88);
-  --rp-still-bg: radial-gradient(ellipse at 25% 15%, #2b3324, #1b2116 82%);
   --rp-shadow-soft: 0 16px 36px -12px rgba(0, 0, 0, 0.45);
 }
 
@@ -334,7 +331,7 @@
 /* Futuristic Studio Motion Reel (Sage-Cream & Olive Edition) */
 .rp-still {
   position: relative;
-  background: var(--rp-still-bg);
+  background: var(--page-gradient);
   border: 1px solid var(--rp-line);
   border-radius: 20px;
   aspect-ratio: 1.15;
@@ -359,10 +356,8 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--rp-sage-dark) 12%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--rp-sage-dark) 12%, transparent) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-image: var(--page-grid);
+  background-size: var(--page-grid-size);
   mask-image: radial-gradient(ellipse at 50% 50%, #000 35%, transparent 88%);
   -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 35%, transparent 88%);
 }
@@ -1232,7 +1227,7 @@
   aspect-ratio: 16 / 10;
   inline-size: 100%;
   border-radius: 12px;
-  background: var(--rp-still-bg);
+  background: var(--page-gradient);
   border: 1px solid var(--rp-line);
   overflow: clip;
   display: grid;
