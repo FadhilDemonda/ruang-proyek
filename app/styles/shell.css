@@ -525,7 +525,7 @@ body { font-size: 14px; }
 .entry .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
 .entry .badge[data-status="Dikerjakan"]::before { background: var(--tone-progress); }
 .entry .badge[data-status="Selesai"]::before { background: var(--tone-done); }
-.todo-toolbar { padding: 10px 12px; box-shadow: var(--card-shadow); }
+.todo-toolbar { padding: 8px 10px; box-shadow: var(--card-shadow); }
 .todo-stat { min-width: auto; border: 0; border-right: 1px solid var(--border); border-radius: 0; background: transparent; padding: 4px 12px 4px 4px; }
 .todo-stat dt { font-size: 9px; }
 .todo-column { background: var(--soft); }
