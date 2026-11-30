@@ -374,6 +374,22 @@ aside, .mobile-sidebar {
   border-color: transparent;
 }
 header { height: 60px; background: var(--surface); font-weight: 500; }
+.app > main > header {
+  background: #fbfaf5;
+  border-bottom-color: #e4dfd0;
+}
+[data-theme="dark"] .app > main > header {
+  background: #1d2318;
+  border-bottom-color: #333d2b;
+}
+.app > .bottom {
+  background: #fbfaf5;
+  border-top-color: #e4dfd0;
+}
+[data-theme="dark"] .app > .bottom {
+  background: #1d2318;
+  border-top-color: #333d2b;
+}
 .crumb { display: inline-flex; align-items: center; gap: 10px; min-width: 0; color: var(--muted); white-space: nowrap; overflow: hidden; }
 .crumb svg { width: 16px; flex: none; }
 .crumb i { color: var(--muted); font-style: normal; opacity: .65; flex: none; }
@@ -509,7 +525,7 @@ body { font-size: 14px; }
 .entry .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
 .entry .badge[data-status="Dikerjakan"]::before { background: var(--tone-progress); }
 .entry .badge[data-status="Selesai"]::before { background: var(--tone-done); }
-.todo-toolbar { background: transparent; border: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); border-radius: 0; padding: 12px 0; }
+.todo-toolbar { padding: 10px 12px; box-shadow: var(--card-shadow); }
 .todo-stat { min-width: auto; border: 0; border-right: 1px solid var(--border); border-radius: 0; background: transparent; padding: 4px 12px 4px 4px; }
 .todo-stat dt { font-size: 9px; }
 .todo-column { background: var(--soft); }
