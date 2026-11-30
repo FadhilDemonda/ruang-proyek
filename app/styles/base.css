@@ -317,7 +317,7 @@ select option {
   --status-archived-accent: #7a836c;
   --card-shadow: 0 1px 2px rgba(34, 42, 26, 0.05), 0 6px 16px -4px rgba(34, 42, 26, 0.06);
   --card-shadow-hover: 0 4px 10px rgba(34, 42, 26, 0.07), 0 12px 26px -6px rgba(137, 152, 109, 0.2);
-  --scrollbar-track: #faf8f0;
+  --scrollbar-track: #e5e0c8;
   --scrollbar-thumb: rgba(91, 106, 67, 0.3);
   --scrollbar-thumb-hover: rgba(91, 106, 67, 0.5);
   --scrollbar-thumb-active: rgba(91, 106, 67, 0.7);
