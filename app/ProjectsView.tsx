@@ -695,34 +695,14 @@ export default function ProjectsView({
               return (
                 <article
                   key={item.id}
-                  className="entry project-card card"
+                  className="entry project-card"
                   data-tone={tone}
                 >
-                  <div className="row project-entry-meta">
-                    <div className="project-entry-badges">
-                      <span className="badge" data-status={item.status}>
-                        {item.status}
-                      </span>
-                      {item.folder && (
-                        <span className="project-meta-chip">
-                          <WorkspaceIcon name="folder" />
-                          <span>Folder lokal</span>
-                        </span>
-                      )}
-                      {linkCount > 0 && (
-                        <span className="project-meta-chip">
-                          <WorkspaceIcon name="link" />
-                          <span>{linkCount} Link</span>
-                        </span>
-                      )}
-                      {noteCount > 0 && (
-                        <span className="project-meta-chip">
-                          <WorkspaceIcon name="notes" />
-                          <span>{noteCount} Catatan</span>
-                        </span>
-                      )}
-                    </div>
-                    <div className="project-entry-right-meta">
+                  <div className="project-folder-tab" aria-hidden="true">
+                    <span>{item.status}</span>
+                  </div>
+                  <div className="project-folder-body">
+                    <div className="project-folder-top">
                       {(item.date || item.updatedAt) && (
                         <span className="project-entry-date">
                           {item.date
@@ -731,65 +711,100 @@ export default function ProjectsView({
                         </span>
                       )}
                       <span className="project-open-cue" aria-hidden="true">
-                        <span>Buka detail</span>
+                        <span>Buka</span>
                         <WorkspaceIcon name="arrowRight" />
                       </span>
                     </div>
-                  </div>
 
-                  <button
-                    type="button"
-                    className="itemtitle project-entry-title"
-                    onClick={() => onSelectDetail(item)}
-                  >
-                    {item.title}
-                  </button>
-
-                  {item.description && (
-                    <p className="project-entry-desc">{item.description}</p>
-                  )}
-
-                  <div className="project-entry-foot">
-                    <div className="project-progress-area">
-                      {stats ? (
-                        <div className="project-progress">
-                          <div className="project-progress-track" aria-hidden="true">
-                            <span style={{ width: `${stats.percent}%` }} />
-                          </div>
-                          <span className="project-progress-text">
-                            {stats.done}/{stats.total} To-do selesai ({stats.percent}%)
-                          </span>
-                        </div>
-                      ) : (
-                        <span className="project-progress-empty">
-                          Belum ada to-do terkait
-                        </span>
-                      )}
+                    <div className="project-folder-icon" aria-hidden="true">
+                      <WorkspaceIcon name="folder" />
                     </div>
 
-                    <div className="row actions">
-                      <button
-                        type="button"
-                        onClick={() => onOpenKanban(item.id)}
-                      >
-                        Kanban
-                        <span className="visually-hidden"> {item.title}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onEditProject(item)}
-                      >
-                        Edit
-                        <span className="visually-hidden"> {item.title}</span>
-                      </button>
-                      <button
-                        type="button"
-                        className="danger-button"
-                        onClick={() => onDeleteProject(item)}
-                      >
-                        Hapus
-                        <span className="visually-hidden"> {item.title}</span>
-                      </button>
+                    <button
+                      type="button"
+                      className="itemtitle project-entry-title"
+                      onClick={() => onSelectDetail(item)}
+                    >
+                      {item.title}
+                    </button>
+
+                    <span className="visually-hidden">
+                      Status: {item.status}
+                    </span>
+
+                    {item.description && (
+                      <p className="project-entry-desc">{item.description}</p>
+                    )}
+
+                    {(item.folder || linkCount > 0 || noteCount > 0) && (
+                      <div className="project-entry-badges">
+                        {item.folder && (
+                          <span className="project-meta-chip">
+                            <WorkspaceIcon name="folder" />
+                            <span>Folder lokal</span>
+                          </span>
+                        )}
+                        {linkCount > 0 && (
+                          <span className="project-meta-chip">
+                            <WorkspaceIcon name="link" />
+                            <span>{linkCount} Link</span>
+                          </span>
+                        )}
+                        {noteCount > 0 && (
+                          <span className="project-meta-chip">
+                            <WorkspaceIcon name="notes" />
+                            <span>{noteCount} Catatan</span>
+                          </span>
+                        )}
+                      </div>
+                    )}
+
+                    <div className="project-entry-foot">
+                      <div className="project-progress-area">
+                        {stats ? (
+                          <div className="project-progress">
+                            <div
+                              className="project-progress-track"
+                              aria-hidden="true"
+                            >
+                              <span style={{ width: `${stats.percent}%` }} />
+                            </div>
+                            <span className="project-progress-text">
+                              {stats.done}/{stats.total} To-do selesai (
+                              {stats.percent}%)
+                            </span>
+                          </div>
+                        ) : (
+                          <span className="project-progress-empty">
+                            Belum ada to-do terkait
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="row actions">
+                        <button
+                          type="button"
+                          onClick={() => onOpenKanban(item.id)}
+                        >
+                          Kanban
+                          <span className="visually-hidden"> {item.title}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onEditProject(item)}
+                        >
+                          Edit
+                          <span className="visually-hidden"> {item.title}</span>
+                        </button>
+                        <button
+                          type="button"
+                          className="danger-button"
+                          onClick={() => onDeleteProject(item)}
+                        >
+                          Hapus
+                          <span className="visually-hidden"> {item.title}</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </article>
