@@ -78,33 +78,33 @@
   display: flex;
   flex-direction: column;
   --folder-accent: var(--status-plan-accent);
-  --folder-tab-bg: var(--status-plan-bg);
-  --folder-tab-ink: var(--status-plan-text);
+  --folder-tab-bg: color-mix(in srgb, var(--status-plan-accent) 88%, var(--text));
+  --folder-tab-ink: var(--on);
   --folder-icon: var(--status-plan-text);
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .project-card[data-tone="progress"] {
   --folder-accent: var(--status-work-accent);
-  --folder-tab-bg: var(--status-work-bg);
-  --folder-tab-ink: var(--status-work-text);
+  --folder-tab-bg: color-mix(in srgb, var(--status-work-accent) 82%, var(--text));
+  --folder-tab-ink: var(--on);
   --folder-icon: var(--status-work-text);
 }
 .project-card[data-tone="done"] {
   --folder-accent: var(--status-done-accent);
-  --folder-tab-bg: var(--status-done-bg);
-  --folder-tab-ink: var(--status-done-text);
+  --folder-tab-bg: var(--status-done-accent);
+  --folder-tab-ink: var(--on);
   --folder-icon: var(--status-done-text);
 }
 .project-card[data-tone="plan"] {
   --folder-accent: var(--status-plan-accent);
-  --folder-tab-bg: var(--status-plan-bg);
-  --folder-tab-ink: var(--status-plan-text);
+  --folder-tab-bg: color-mix(in srgb, var(--status-plan-accent) 88%, var(--text));
+  --folder-tab-ink: var(--on);
   --folder-icon: var(--status-plan-text);
 }
 .project-card[data-tone="archived"] {
   --folder-accent: var(--status-archived-accent);
-  --folder-tab-bg: var(--status-archived-bg);
-  --folder-tab-ink: var(--status-archived-text);
+  --folder-tab-bg: var(--status-archived-text);
+  --folder-tab-ink: var(--on);
   --folder-icon: var(--status-archived-text);
 }
 [data-theme="dark"] .project-card {
@@ -156,8 +156,8 @@
   min-height: 244px;
   padding: 18px 20px 16px;
   border-radius: 0 20px 20px 20px;
-  background: color-mix(in srgb, var(--folder-accent) 11%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--folder-accent) 46%, var(--border));
+  background: color-mix(in srgb, var(--folder-accent) 13%, var(--surface));
+  border: 1.5px solid color-mix(in srgb, var(--folder-accent) 52%, var(--border));
   box-shadow: var(--card-shadow);
   transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.18s ease;
 }
