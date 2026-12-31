@@ -22,6 +22,10 @@ type Props = {
   onEditProject: (project: Item) => void;
   onDeleteProject: (project: Item) => void;
   onOpenKanban: (projectId: string) => void;
+  onAddProjectLink: (
+    project: Item,
+    link: { label: string; url: string },
+  ) => Promise<void>;
   onAddTaskForProject: (projectId: string) => void;
   onOpenTask: (task: Item) => void;
   onOpenNote: (noteId: string) => void;
@@ -68,6 +72,27 @@ function formatHostname(url: string) {
   }
 }
 
+type LinkDomainTone = "docs" | "looker" | "drive" | "github" | "figma" | "web";
+
+function linkDomainTone(url: string): LinkDomainTone {
+  const host = formatHostname(url).toLowerCase();
+  if (host.includes("docs.google.com")) return "docs";
+  if (host.includes("datastudio.google.com") || host.includes("lookerstudio.google.com")) {
+    return "looker";
+  }
+  if (host.includes("drive.google.com")) return "drive";
+  if (host.includes("github.com")) return "github";
+  if (host.includes("figma.com")) return "figma";
+  return "web";
+}
+
+function normalizeLinkUrl(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return `https://${trimmed}`;
+}
+
 export default function ProjectsView({
   projects,
   visibleProjects,
@@ -85,6 +110,7 @@ export default function ProjectsView({
   onEditProject,
   onDeleteProject,
   onOpenKanban,
+  onAddProjectLink,
   onAddTaskForProject,
   onOpenTask,
   onOpenNote,
@@ -94,6 +120,12 @@ export default function ProjectsView({
   onError,
 }: Props) {
   const [copiedFolder, setCopiedFolder] = useState(false);
+  const [copiedLinkUrl, setCopiedLinkUrl] = useState<string | null>(null);
+  const [addingLink, setAddingLink] = useState(false);
+  const [newLinkLabel, setNewLinkLabel] = useState("");
+  const [newLinkUrl, setNewLinkUrl] = useState("");
+  const [savingLink, setSavingLink] = useState(false);
+  const [showAllLinks, setShowAllLinks] = useState(false);
   const [sortBy, setSortBy] = useState<"recent" | "title" | "date">("recent");
 
   useEffect(() => {
@@ -101,10 +133,25 @@ export default function ProjectsView({
   }, [detail?.id, detail?.folder]);
 
   useEffect(() => {
+    setCopiedLinkUrl(null);
+    setAddingLink(false);
+    setNewLinkLabel("");
+    setNewLinkUrl("");
+    setSavingLink(false);
+    setShowAllLinks(false);
+  }, [detail?.id]);
+
+  useEffect(() => {
     if (!copiedFolder) return;
     const timer = setTimeout(() => setCopiedFolder(false), 2000);
     return () => clearTimeout(timer);
   }, [copiedFolder]);
+
+  useEffect(() => {
+    if (!copiedLinkUrl) return;
+    const timer = setTimeout(() => setCopiedLinkUrl(null), 1800);
+    return () => clearTimeout(timer);
+  }, [copiedLinkUrl]);
 
   const sortedProjects = useMemo(() => {
     const copy = [...visibleProjects];
@@ -173,6 +220,9 @@ export default function ProjectsView({
       : 0;
     const today = new Date().toLocaleDateString("en-CA");
 
+    const links = detail.links || [];
+    const visibleLinks = showAllLinks ? links : links.slice(0, 6);
+
     async function copyFolder() {
       if (!detail?.folder) return;
       try {
@@ -181,6 +231,52 @@ export default function ProjectsView({
         onNotice("Lokasi disalin.");
       } catch {
         onError("Gagal menyalin. Pilih dan salin lokasi secara manual.");
+      }
+    }
+
+    async function copyLinkUrl(url: string) {
+      try {
+        await navigator.clipboard.writeText(url);
+        setCopiedLinkUrl(url);
+        onNotice("Link disalin.");
+      } catch {
+        onError("Gagal menyalin. Salin tautan secara manual.");
+      }
+    }
+
+    async function submitInlineLink(event: React.FormEvent) {
+      event.preventDefault();
+      if (!detail || savingLink) return;
+      const label = newLinkLabel.trim();
+      const url = normalizeLinkUrl(newLinkUrl);
+      if (!label || !url) {
+        onError("Link memerlukan nama dan URL HTTP/HTTPS.");
+        return;
+      }
+      try {
+        const parsed = new URL(url);
+        if (!["http:", "https:"].includes(parsed.protocol)) {
+          onError("Link memerlukan nama dan URL HTTP/HTTPS.");
+          return;
+        }
+      } catch {
+        onError("Link memerlukan nama dan URL HTTP/HTTPS.");
+        return;
+      }
+      setSavingLink(true);
+      try {
+        await onAddProjectLink(detail, { label, url });
+        setNewLinkLabel("");
+        setNewLinkUrl("");
+        setAddingLink(false);
+      } catch (err) {
+        onError(
+          err instanceof Error
+            ? err.message
+            : "Link memerlukan nama dan URL HTTP/HTTPS.",
+        );
+      } finally {
+        setSavingLink(false);
       }
     }
 
@@ -219,27 +315,24 @@ export default function ProjectsView({
                 <div className="project-mode-switch" role="group" aria-label="Tampilan proyek">
                   <button
                     type="button"
-                    className="project-mode-btn"
-                    onClick={() => onOpenKanban(detail.id)}
-                  >
-                    <WorkspaceIcon name="todos" />
-                    <span>Kanban To-do</span>
-                  </button>
-                  <button
-                    type="button"
                     className="project-mode-btn is-active"
                     aria-current="page"
                   >
                     <WorkspaceIcon name="projects" />
                     <span>Isi Proyek</span>
                   </button>
+                  <button
+                    type="button"
+                    className="project-mode-btn"
+                    onClick={() => onOpenKanban(detail.id)}
+                  >
+                    <WorkspaceIcon name="todos" />
+                    <span>Kanban To-do</span>
+                  </button>
                 </div>
               </div>
             </div>
             <div className="detail-hero-actions">
-              <button type="button" onClick={() => onOpenKanban(detail.id)}>
-                Buka Kanban proyek
-              </button>
               <button
                 type="button"
                 className="primary"
@@ -258,6 +351,158 @@ export default function ProjectsView({
               </button>
             </div>
           </div>
+
+          <section
+            className="detail-hero-launchpad"
+            aria-labelledby="detail-links-heading"
+          >
+            <div className="detail-launchpad-head">
+              <div className="detail-section-title">
+                <WorkspaceIcon name="link" />
+                <h2 id="detail-links-heading">Link proyek</h2>
+                <span className="count">{links.length}</span>
+              </div>
+              <div className="detail-launchpad-actions">
+                {links.length > 6 && (
+                  <button
+                    type="button"
+                    className="detail-inline-add"
+                    onClick={() => setShowAllLinks((prev) => !prev)}
+                  >
+                    <span>
+                      {showAllLinks
+                        ? "Tampilkan ringkas"
+                        : `Lihat semua (${links.length})`}
+                    </span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="detail-inline-add"
+                  onClick={() => setAddingLink((prev) => !prev)}
+                >
+                  <WorkspaceIcon name="plus" />
+                  <span>Tambah link</span>
+                </button>
+              </div>
+            </div>
+
+            {addingLink && (
+              <form className="detail-launchpad-form" onSubmit={submitInlineLink}>
+                <label className="detail-launchpad-field">
+                  <span>Label link</span>
+                  <input
+                    type="text"
+                    aria-label="Label link"
+                    placeholder="Mis. Looker Dashboard"
+                    value={newLinkLabel}
+                    onChange={(e) => setNewLinkLabel(e.target.value)}
+                    required
+                  />
+                </label>
+                <label className="detail-launchpad-field">
+                  <span>URL</span>
+                  <input
+                    type="text"
+                    aria-label="URL link"
+                    placeholder="https://..."
+                    value={newLinkUrl}
+                    onChange={(e) => setNewLinkUrl(e.target.value)}
+                    required
+                  />
+                </label>
+                <div className="detail-launchpad-form-actions">
+                  <button
+                    type="submit"
+                    className="primary"
+                    disabled={savingLink}
+                  >
+                    {savingLink ? "Menyimpan..." : "Simpan"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAddingLink(false);
+                      setNewLinkLabel("");
+                      setNewLinkUrl("");
+                    }}
+                  >
+                    Batal
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {links.length ? (
+              <div className="detail-launchpad-grid">
+                {visibleLinks.map((link, index) => {
+                  const isCopied = copiedLinkUrl === link.url;
+                  return (
+                    <div
+                      key={`${link.url}-${index}`}
+                      className="detail-launchpad-card"
+                    >
+                      <a
+                        className="detail-launchpad-main"
+                        href={link.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <span
+                          className="detail-launchpad-badge"
+                          data-domain={linkDomainTone(link.url)}
+                          aria-hidden="true"
+                        >
+                          <WorkspaceIcon name="link" />
+                        </span>
+                        <span className="detail-launchpad-text">
+                          <strong title={link.label}>{link.label}</strong>
+                          <small>{formatHostname(link.url)}</small>
+                        </span>
+                      </a>
+                      <div className="detail-launchpad-controls">
+                        <button
+                          type="button"
+                          className={`detail-launchpad-icon-btn ${isCopied ? "is-copied" : ""}`}
+                          aria-label={`Salin URL ${link.label}`}
+                          title={isCopied ? "Tersalin" : "Salin URL"}
+                          onClick={() => copyLinkUrl(link.url)}
+                        >
+                          <WorkspaceIcon name={isCopied ? "check" : "copy"} />
+                        </button>
+                        <a
+                          className="detail-launchpad-icon-btn"
+                          href={link.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Buka ${link.label}`}
+                          title="Buka di tab baru"
+                        >
+                          <WorkspaceIcon name="external" />
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              !addingLink && (
+                <div className="detail-launchpad-empty">
+                  <p className="detail-muted-copy">
+                    Belum ada tautan deliverable atau repositori.
+                  </p>
+                  <button
+                    type="button"
+                    className="detail-inline-add"
+                    onClick={() => setAddingLink(true)}
+                  >
+                    <WorkspaceIcon name="plus" />
+                    <span>Tambah link pertama</span>
+                  </button>
+                </div>
+              )
+            )}
+          </section>
 
           <dl className="detail-hero-meta">
             <div className="detail-meta-item">
@@ -485,42 +730,6 @@ export default function ProjectsView({
               ) : (
                 <p className="detail-muted-copy">
                   Lokasi folder lokal belum ditambahkan.
-                </p>
-              )}
-            </section>
-
-            <section
-              className="card detail-section"
-              aria-labelledby="detail-links-heading"
-            >
-              <div className="detail-section-head">
-                <div className="detail-section-title">
-                  <WorkspaceIcon name="link" />
-                  <h2 id="detail-links-heading">Link proyek</h2>
-                </div>
-                <span className="count">{detail.links?.length || 0}</span>
-              </div>
-              {detail.links?.length ? (
-                <div className="detail-links-list">
-                  {detail.links.map((link, index) => (
-                    <a
-                      key={`${link.url}-${index}`}
-                      className="detail-link-card"
-                      href={link.url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <div className="detail-link-text">
-                        <strong>{link.label}</strong>
-                        <small>{formatHostname(link.url)}</small>
-                      </div>
-                      <WorkspaceIcon name="external" />
-                    </a>
-                  ))}
-                </div>
-              ) : (
-                <p className="detail-muted-copy">
-                  Belum ada tautan deliverable atau repositori.
                 </p>
               )}
             </section>

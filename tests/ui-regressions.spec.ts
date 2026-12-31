@@ -209,7 +209,7 @@ test("existing workspace controls still work without browser errors", async ({ p
   await expect(page.getByRole("heading", { name: "Audit proyek", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Edit proyek", exact: true }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Batal", exact: true }).click();
-  await page.getByRole("button", { name: "Buka Kanban proyek", exact: true }).click();
+  await page.getByRole("button", { name: "Kanban To-do", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Audit proyek", exact: true })).toBeVisible();
   const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" });
   await expect(breadcrumb.getByRole("button", { name: "Audit proyek", exact: true })).toBeVisible();

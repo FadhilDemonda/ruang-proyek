@@ -392,7 +392,7 @@ function Workspace() {
         name={user.displayName || "Pengguna"}
         email={user.email || ""}
         onNavigate={nav}
-        onProject={selectProject}
+        onProject={(id) => openDetail("projects", id, "")}
         onAddProject={() => {
           setConversion(null);
           edit("projects");
@@ -614,6 +614,16 @@ function Workspace() {
               }}
               onDeleteProject={(project) => remove("projects", project)}
               onOpenKanban={selectProject}
+              onAddProjectLink={async (project, link) => {
+                await saveItem(
+                  "projects",
+                  {
+                    ...project,
+                    links: [...(project.links || []), link],
+                  },
+                  null,
+                );
+              }}
               onAddTaskForProject={(pid) => {
                 setConversion(null);
                 edit("todos", undefined, { projectId: pid });

@@ -470,6 +470,221 @@
   font-size: 13px;
   color: var(--primary);
 }
+.detail-hero-launchpad {
+  padding: 16px clamp(20px, 3vw, 28px);
+  background: color-mix(in srgb, var(--soft) 55%, var(--surface));
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 12px;
+}
+.detail-launchpad-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.detail-launchpad-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.detail-launchpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.detail-launchpad-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  min-width: 0;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s, transform 0.12s;
+}
+.detail-launchpad-card:hover {
+  border-color: var(--primary);
+  background: var(--soft);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-1px);
+}
+.detail-launchpad-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+  text-decoration: none;
+  color: inherit;
+}
+.detail-launchpad-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--status-plan-bg);
+  color: var(--status-plan-text);
+}
+.detail-launchpad-badge svg {
+  width: 15px;
+  height: 15px;
+}
+.detail-launchpad-badge[data-domain="docs"] {
+  background: #e6f2e8;
+  color: #266135;
+  border-color: #c4dec9;
+}
+.detail-launchpad-badge[data-domain="looker"] {
+  background: #e5eff6;
+  color: #1d577a;
+  border-color: #c1d8e8;
+}
+.detail-launchpad-badge[data-domain="drive"] {
+  background: #fcf1dc;
+  color: #8c590a;
+  border-color: #ebd5a8;
+}
+.detail-launchpad-badge[data-domain="github"] {
+  background: #eceef2;
+  color: #2d3440;
+  border-color: #d0d5df;
+}
+.detail-launchpad-badge[data-domain="figma"] {
+  background: #f5eaf7;
+  color: #6c2d78;
+  border-color: #e0c5e6;
+}
+[data-theme="dark"] .detail-launchpad-badge[data-domain="docs"] {
+  background: #1e3322;
+  color: #8fd69c;
+  border-color: #325438;
+}
+[data-theme="dark"] .detail-launchpad-badge[data-domain="looker"] {
+  background: #1b2f3d;
+  color: #8cc5e8;
+  border-color: #2d4d63;
+}
+[data-theme="dark"] .detail-launchpad-badge[data-domain="drive"] {
+  background: #382c15;
+  color: #edc472;
+  border-color: #594622;
+}
+[data-theme="dark"] .detail-launchpad-badge[data-domain="github"] {
+  background: #2a2f38;
+  color: #cfd6e3;
+  border-color: #414957;
+}
+[data-theme="dark"] .detail-launchpad-badge[data-domain="figma"] {
+  background: #342138;
+  color: #dda8e8;
+  border-color: #543559;
+}
+.detail-launchpad-text {
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+.detail-launchpad-text strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.detail-launchpad-text small {
+  font-size: 11.5px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.detail-launchpad-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.detail-launchpad-icon-btn {
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.detail-launchpad-icon-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--surface);
+}
+.detail-launchpad-icon-btn.is-copied {
+  color: var(--tone-done-text);
+  border-color: var(--tone-done-text);
+}
+.detail-launchpad-icon-btn svg {
+  width: 14px;
+  height: 14px;
+}
+.detail-launchpad-empty {
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.detail-launchpad-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+  gap: 10px;
+  align-items: end;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--primary);
+}
+.detail-launchpad-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.detail-launchpad-field span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.detail-launchpad-field input {
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.detail-launchpad-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.detail-launchpad-form-actions button {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
 .detail-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
@@ -1877,10 +2092,21 @@
   .project-card .actions button {
     min-height: 44px;
   }
+  .detail-launchpad-icon-btn {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+  }
 }
 @media (max-width: 960px) {
   .detail-grid,
   .note-detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .detail-launchpad-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .detail-launchpad-form {
     grid-template-columns: minmax(0, 1fr);
   }
   .detail-hero-meta {
@@ -1911,6 +2137,8 @@
   .project-entry-foot { align-items: stretch; }
   .project-entry-foot .actions { width: 100%; }
   .detail-hero-meta { grid-template-columns: minmax(0, 1fr); }
+  .detail-hero-launchpad { padding: 14px 16px; }
+  .detail-launchpad-grid { grid-template-columns: minmax(0, 1fr); }
   .detail-section { padding: 16px; }
   .notes-hero-right { width: 100%; justify-content: space-between; }
   .notes-folders-grid {

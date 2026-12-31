@@ -462,19 +462,19 @@ export default function TodoView(props: Props) {
               <div className="project-mode-switch" role="group" aria-label="Tampilan proyek">
                 <button
                   type="button"
-                  className="project-mode-btn is-active"
-                  aria-current="page"
-                >
-                  <WorkspaceIcon name="todos" />
-                  <span>Kanban To-do</span>
-                </button>
-                <button
-                  type="button"
                   className="project-mode-btn"
                   onClick={() => props.onOpenProjectDetail(props.selectedProject!.id)}
                 >
                   <WorkspaceIcon name="projects" />
                   <span>Isi Proyek</span>
+                </button>
+                <button
+                  type="button"
+                  className="project-mode-btn is-active"
+                  aria-current="page"
+                >
+                  <WorkspaceIcon name="todos" />
+                  <span>Kanban To-do</span>
                 </button>
               </div>
             )}

@@ -61,15 +61,29 @@ test.describe("Workspace sidebar compact navigation & sliding pill", () => {
     expect(pillBoxNotes).not.toBeNull();
     expect(Math.abs(pillBoxNotes!.y - notesBox!.y)).toBeLessThanOrEqual(2);
 
-    // 5. Clicking a project shortcut moves pill there, then "Lihat semua" goes back to Proyek
+    // 5. Clicking a project shortcut lands on Isi Proyek by default and moves pill there
     const firstProject = aside.locator(".project-nav-item").first();
     await firstProject.click();
     await expect(firstProject).toHaveClass(/active/);
+    await expect(page.getByRole("button", { name: "Isi Proyek", exact: true })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    const launchpad = page.locator(".detail-hero .detail-hero-launchpad");
+    await expect(launchpad).toBeVisible();
     await page.waitForTimeout(340);
 
     const projItemBox = await firstProject.boundingBox();
     const pillBoxProj = await pill.boundingBox();
     expect(Math.abs(pillBoxProj!.y - projItemBox!.y)).toBeLessThanOrEqual(2);
+
+    // 6. Adding a link inline inside Hero Launchpad persists and renders immediately
+    await launchpad.getByRole("button", { name: "Tambah link pertama" }).click();
+    await launchpad.getByLabel("Label link").fill("Looker MCU");
+    await launchpad.getByLabel("URL link").fill("https://lookerstudio.google.com/reporting/test");
+    await launchpad.getByRole("button", { name: "Simpan", exact: true }).click();
+    await expect(launchpad.locator(".detail-launchpad-card")).toHaveCount(1);
+    await expect(launchpad).toContainText("Looker MCU");
 
     await seeAll.click();
     await expect(page.getByRole("heading", { name: "Proyek saya" })).toBeVisible();
